@@ -1,0 +1,7 @@
+scipy
+pandas
+numpy
+requests
+matplotlib
+git+https://gitlab.com/ada-chem/ada_core.git@zippleback#egg=ada_core
+

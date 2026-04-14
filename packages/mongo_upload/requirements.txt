@@ -1,0 +1,2 @@
+git+https://gitlab.com/ada-chem/ada_database.git@master#egg=ada_database
+pillow

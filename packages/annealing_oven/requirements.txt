@@ -1,0 +1,7 @@
+minimalmodbus
+north_c9==0.3.1  # new versions do not work on the dev board
+pandas
+numpy
+simple_pid
+dash
+plotly

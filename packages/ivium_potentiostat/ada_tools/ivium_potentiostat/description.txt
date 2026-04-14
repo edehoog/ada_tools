@@ -1,0 +1,180 @@
+Imported function Description
+
+
+
+GENERAL
+
+IV_open Opens the driver
+
+IV_close Closes the driver
+
+IV_abort Will abort the running method/measurement
+
+IV_selectdevice(int) Select device, applicable for multi-device configurations, default=1
+
+
+
+***The command IV_selectdevice does not actually select a device but an IviumSoft instance. Multiple devices can only be operated with a separate IviumSoft instance. When you open in sequence for example 3 IviumSoft instances, IV_selectdevice=1 communicates with the first IviumSoft instance, IV_selectdevice=2 communicates with the second IviumSoft instance, etc. IV_connect then instructs the IviumSoft to connect with the first available instrument in the connect list of instruments, i.e. the top one. The list is alphabetical for instrument serial number.
+
+The maximum of simultaneous operated IviumSoft instances is 32.
+
+The command IV_readSN will return the serial number to which the IviumSoft instance is connected.***
+
+
+
+IV_getdevicestatus Returns status of device: -1=no IviumSoft; 0=not connected;
+
+1=available_idle; 2=available_busy; 3=no device available
+
+IV_readSN(*char) Returns serial number of selected device, empty string if not connected
+
+IV_connect(int) Connect to selected device, int=1 for connect, int=0 for disconnect; To establish a know situation, using the connect function sets the Automatic E-ranging of the instrument to "off"
+
+IV_version Returns the version number of the IVIUM_remdriver.dll the active IviumSoft needs
+
+IV_SelectChannel(int) Sending the integer value communicates with Multichannel control: if not yet active, the [int] number of tabs is automatically opened and the [int] tab becomes active; if Ivium-n-Soft is active already, the [int] tab becomes active. Now the channel/instrument that is connected to this tab can be controlled. If no instrument is connected, the next available instrument in the list can be connected (IV_connect) and controlled.
+
+
+
+DIRECT MODE
+
+IV_getcellstatus(int) Returns cell status: bit 2=I_ovl, bit 4 =Anin1_ovl, bit 5 = E_ovl,
+
+bit 7 = CellOff_button pressed
+
+IV_setconnectionmode(int) Select configuration, 0=off; 1=EStat4EL(default), 2=EStat2EL,
+
+3=EstatDummy1,4=EStatDummy2,5=EstatDummy3,6=EstatDummy4
+
+7=Istat4EL, 8=Istat2EL, 9=IstatDummy, 10=BiStat4EL, 11=BiStat2EL
+
+IV_setcellon(int) Set cell on off to close cell relais (0=off;1=on)
+
+IV_setpotential(double) Set cell potential
+
+IV_setpotentialWE2(double) Set BiStat offset potential
+
+IV_setcurrent(double) Set cell current (galvanostatic mode)
+
+IV_getpotential(double) Returns measured potential
+
+IV_setcurrentrange(int) Set current range, 0=10A, 1=1A, etc,
+
+IV_setcurrentrangeWE2(int) Set current range for BiStat, 0=10mA, 1=1mA, etc,
+
+IV_getcurrent(double) Returns measured current
+
+IV_getcurrentWE2(double) Returns measured current from WE2 (bipotentiostat)
+
+IV_setfilter(int) Set filter, for int :0=1MHz, 1=100kHz, 2=10kHz, 3=1kHz, 4=10Hz
+
+IV_setstability(int) Set stability, for int 0=HighSpeed, 1=Standard, 2=HighStability
+
+IV_bistat_mode(int) Select mode for BiStat, for int 0=standard, 1=scanning
+
+This bistat_mode function also can be used to control the Automatic E-ranging function of the instrument; 0=AutoEranging off; 1=AutoEranging on
+
+IV_setdac(int,double) Set dac on external port, int=0 for dac1, int=1 for dac2
+
+IV_getadc(int,double) Returns measured voltage on external ADC port, int=channelnr. 0-7
+
+IV_setmuxchannel(int) Set channel of multiplexer, int=channelnr. starting from 0(default)
+
+IV_setdigout(int) Set digital lines on external port, int is bitmask
+
+IV_getdigin(int) Returns status of digital inputs from external port, int is bitmask
+
+IV_setfrequency(double) Set ac frequency, double in Hz
+
+IV_setamplitude(double) Set ac amplitude, double in Volt
+
+IV_getcurrenttrace Returns a sequence of measured currents at defined samplingrate
+
+           (int ,double,*double) (npoints, interval, array of double): npoints<=256, interval: 10us to 20ms
+
+IV_getcurrentWE2trace Returns a sequence of measured WE2 currents at defined samplingrate
+
+           (int ,double,*double) (npoints, interval, array of double): npoints<=256, interval: 10us to 20ms
+
+IV_getpotentialtrace Returns a sequence of measured potentials at defined samplingrate
+
+           (int ,double,*double) (npoints, interval, array of double): npoints<=256, interval: 10us to 20ms
+
+IV_we32setchannel(int) Select active WE32 channel (chan)
+
+IV_we32setoffset(int,double) Set WE32 offset (chan,value), value -2 to +2V.
+
+Use chan=0 to apply the same offset to all channels.
+
+IV_we32getoffsets(int,*values) Returns actual WE32 offset values (Nchan,values),
+
+with Nchan the number of channels (1..32)
+
+IV_we32readcurrents(*values) Returns array with 32 WE32 current values,
+
+that are measured simultaneously
+
+
+
+METHOD MODE
+
+IV_readmethod(*char) Loads method procedure from disk, with char as filename
+
+IV_savemethod(*char) Saves method procedure to disk, with char as filename
+
+IV_startmethod(*char) Start method procedure. If char is empty then presently loaded
+
+procedure is used, else the procedure is loaded from disk.
+
+IV_abort Abort the ongoing method procedure
+
+IV_savedata(*char) Saves actual result data to disk, with char as filename
+
+IV_setmethodparameter Modify method parameter, with char1=parameter_name,
+
+                    (*char1,*char2)   char2=new value
+
+IV_Ndatapoints(int) Returns actual available number of datapoints:
+
+indicates progress during a run
+
+IV_getdata(int,d1,d2,d3) Read datapoint with index int, returns 3 doubles (d1/d2/d3) that
+
+represent measured values depending on the used technique, for
+
+example LSV/CV methods return (E/I/0) Transient methods
+
+return (time/I,E/0), Impedance methods return (Z1,Z2,freq) etc.
+
+IV_getdatafromline (int,int2,d1,d2,d3) Same as IV_readdata, but with the additional int2 parameter which
+
+specifies the scannr. This function will allow reading data from
+
+non-selected (previous) scans.
+
+
+
+Programming considerations:
+
+All imported functions return an integer as result (32 bits signed number), 0=successfully executed,  -1= no device, 1=illegal command, 2=argument out of range. Note that IV_getdevicestatus return codes are different.
+Arguments are passed by reference.
+Pchar= zero-terminated string; int=32 bit signed integer; double=8 byte floating point number
+Current is expressed in Ampere, potential in Volt, time in s, and frequency in Hz
+The driver must be opened with the IV_open function before the control functions can be used.
+When the driver is opened, it automatically connects the first connected device. For single-device users, nothing needs to be done to select it. For multi-device configurations, use the IV_selectdevice() command to select each different device.
+After starting a method, IV_getdevicestatus will indicate whether a scan is ready. During a scan, progress can be monitored with  the IV_Ndatapoints function.
+When reading datapoints with the IV_readdata command during an ongoing scan, be sure to check whether data is available with the IV_Ndatapoints function, before attempting to access the data.
+The IV_setmethodparameter(pchar1,pchar2) function will change method-parameters of the currently loaded procedure. If subsequently a scan is started, the new values will be used. It requires 2 arguments, the parameter name and the parameter value:
+
+
+Parametername: this must correspond exactly to the spelling on the method-tabsheet.
+Parametervalue: textual expression of the parameter value. The format of the supplied value must correspond with the type of the selected parameter name. If the selected parameter is a checkbox, a value of 'true' will correspond to the checked condition, anything else will uncheck the box. Numerical text strings must be of the correct format.
+When the technique should be modified, first set the Method, thereafter the Technique. For example when selecting Standard Cyclic Voltammetry:
+
+
+setmethodparameter('Method','CyclicVoltammetry')
+setmethodparameter('Technique','Standard')
+
+
+If wrong or unavailable Parameter names are selected, or when unavailable parametervalues are entered, the commands are ignored without an error message. When a parametervalue with improper format is supplied, the command is ignored and an error message is shown. Please note that the parameter availability depends on the chosen Method and Technique.
+In principle only top level parameters can be changed, that is: only parameters that are visible in the method tab should be changed; parameters behind a check box or in a pop-up should not be changed. 

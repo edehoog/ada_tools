@@ -1,0 +1,1 @@
+git+https://gitlab.com/ada-chem/ada_tools.git#egg=ada_tools.tcpip_template&subdirectory=packages/tcpip_template

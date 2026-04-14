@@ -1,0 +1,1 @@
+git+https://gitlab.com/ada-chem/toolbox.git@master#egg=ada_toolbox

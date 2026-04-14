@@ -1,0 +1,462 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1103</width>
+    <height>868</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>MainWindow</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QGridLayout" name="gridLayout_2">
+    <item row="0" column="0">
+     <widget class="QTabWidget" name="tabWidget">
+      <property name="currentIndex">
+       <number>0</number>
+      </property>
+      <widget class="QWidget" name="Basic_tab">
+       <attribute name="title">
+        <string>Basic</string>
+       </attribute>
+       <layout class="QGridLayout" name="gridLayout_3">
+        <item row="0" column="0">
+         <layout class="QGridLayout" name="gridLayout" rowstretch="1,0" columnstretch="0,0,0">
+          <item row="0" column="0" colspan="3">
+           <widget class="QGroupBox" name="Campaign_group">
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+              <horstretch>0</horstretch>
+              <verstretch>0</verstretch>
+             </sizepolicy>
+            </property>
+            <property name="title">
+             <string>CAMPAIGN</string>
+            </property>
+            <layout class="QHBoxLayout" name="horizontalLayout_2" stretch="4,4">
+             <item>
+              <layout class="QGridLayout" name="gridLayout_4" columnstretch="0,0,0">
+               <property name="leftMargin">
+                <number>6</number>
+               </property>
+               <property name="rightMargin">
+                <number>6</number>
+               </property>
+               <property name="verticalSpacing">
+                <number>80</number>
+               </property>
+               <item row="2" column="2">
+                <widget class="QLineEdit" name="continue_campaign"/>
+               </item>
+               <item row="0" column="2">
+                <widget class="QLineEdit" name="campaign_description"/>
+               </item>
+               <item row="1" column="1">
+                <widget class="QLabel" name="campaign_owner_label">
+                 <property name="text">
+                  <string>OWNER</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="2" column="1">
+                <widget class="QLabel" name="continue_campaign_label">
+                 <property name="text">
+                  <string>CONTINUE_CAMPAIGN</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="0" column="1">
+                <widget class="QLabel" name="campaign_name_label">
+                 <property name="text">
+                  <string>Description</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="1" column="2">
+                <widget class="QLineEdit" name="campaign_owner"/>
+               </item>
+               <item row="3" column="1" colspan="2">
+                <widget class="QGroupBox" name="data_processor_groupBox">
+                 <property name="title">
+                  <string>DATA PROCESSOR</string>
+                 </property>
+                 <layout class="QFormLayout" name="formLayout_3">
+                  <item row="0" column="0">
+                   <widget class="QLabel" name="objective_label">
+                    <property name="text">
+                     <string>OBJECTIVE</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="1" column="0">
+                   <widget class="QLabel" name="response_label">
+                    <property name="text">
+                     <string>RESPONSE</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="1" column="1">
+                   <widget class="QComboBox" name="RESPONSE"/>
+                  </item>
+                  <item row="0" column="1">
+                   <widget class="QLineEdit" name="OBJECTIVE"/>
+                  </item>
+                 </layout>
+                </widget>
+               </item>
+              </layout>
+             </item>
+             <item>
+              <widget class="QGroupBox" name="optimizer_groupBox">
+               <property name="title">
+                <string>OPTIMIZER</string>
+               </property>
+               <layout class="QFormLayout" name="formLayout_2">
+                <item row="0" column="0">
+                 <widget class="QLabel" name="optimizer_label">
+                  <property name="text">
+                   <string>Optimizer</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="0" column="1">
+                 <widget class="QComboBox" name="optimizer_comboBox"/>
+                </item>
+                <item row="2" column="0" colspan="2">
+                 <widget class="QGroupBox" name="phoenics_groupBox">
+                  <property name="title">
+                   <string>Phoenics</string>
+                  </property>
+                  <layout class="QFormLayout" name="formLayout_4">
+                   <item row="0" column="0">
+                    <widget class="QLabel" name="batch_size_label">
+                     <property name="text">
+                      <string>batch size</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="0" column="1">
+                    <widget class="QSpinBox" name="batch_size"/>
+                   </item>
+                   <item row="1" column="0">
+                    <widget class="QLabel" name="lambda_bounds_label">
+                     <property name="text">
+                      <string>lambda_bounds</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="1" column="1">
+                    <widget class="QLineEdit" name="lambda_bounds"/>
+                   </item>
+                   <item row="2" column="0">
+                    <widget class="QLabel" name="num_inference_iterations_label">
+                     <property name="text">
+                      <string>inference iterations</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="2" column="1">
+                    <widget class="QSpinBox" name="num_inference_iterations"/>
+                   </item>
+                   <item row="3" column="0">
+                    <widget class="QLabel" name="num_acquisition_samples_label">
+                     <property name="text">
+                      <string>acquisition samples</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="3" column="1">
+                    <widget class="QSpinBox" name="num_acquisition_samples"/>
+                   </item>
+                  </layout>
+                 </widget>
+                </item>
+                <item row="3" column="0" colspan="2">
+                 <widget class="QGroupBox" name="list_groupBox">
+                  <property name="title">
+                   <string>List</string>
+                  </property>
+                  <layout class="QGridLayout" name="gridLayout_5">
+                   <item row="2" column="0" colspan="3">
+                    <widget class="QTableWidget" name="parameter_list">
+                     <column>
+                      <property name="text">
+                       <string>Parameter</string>
+                      </property>
+                     </column>
+                     <column>
+                      <property name="text">
+                       <string>Data_1</string>
+                      </property>
+                     </column>
+                    </widget>
+                   </item>
+                   <item row="0" column="0">
+                    <widget class="QCheckBox" name="transform">
+                     <property name="text">
+                      <string>transform</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="0" column="1">
+                    <widget class="QGroupBox" name="number_parameters_groupBox">
+                     <property name="title">
+                      <string>Parameters</string>
+                     </property>
+                     <layout class="QVBoxLayout" name="verticalLayout_3">
+                      <item>
+                       <widget class="QSpinBox" name="number_parameters_spinBox"/>
+                      </item>
+                     </layout>
+                    </widget>
+                   </item>
+                   <item row="0" column="2">
+                    <widget class="QGroupBox" name="data_elements_groupBox">
+                     <property name="title">
+                      <string>Data Elements</string>
+                     </property>
+                     <layout class="QVBoxLayout" name="verticalLayout_4">
+                      <item>
+                       <widget class="QSpinBox" name="data_elements_spinBox"/>
+                      </item>
+                     </layout>
+                    </widget>
+                   </item>
+                  </layout>
+                 </widget>
+                </item>
+               </layout>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item row="1" column="2">
+           <widget class="QGroupBox" name="Control_groupBox">
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+              <horstretch>5</horstretch>
+              <verstretch>0</verstretch>
+             </sizepolicy>
+            </property>
+            <property name="title">
+             <string>CONTROL</string>
+            </property>
+            <layout class="QHBoxLayout" name="horizontalLayout_3">
+             <item>
+              <layout class="QHBoxLayout" name="horizontalLayout" stretch="0,1">
+               <item>
+                <widget class="ActionList" name="action_list">
+                 <property name="acceptDrops">
+                  <bool>true</bool>
+                 </property>
+                 <property name="dragEnabled">
+                  <bool>true</bool>
+                 </property>
+                 <property name="dragDropMode">
+                  <enum>QAbstractItemView::DragDrop</enum>
+                 </property>
+                 <property name="defaultDropAction">
+                  <enum>Qt::MoveAction</enum>
+                 </property>
+                 <property name="alternatingRowColors">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QGroupBox" name="available_actions_groupBox">
+                 <property name="acceptDrops">
+                  <bool>false</bool>
+                 </property>
+                 <property name="title">
+                  <string>Available Actions</string>
+                 </property>
+                 <layout class="QVBoxLayout" name="verticalLayout_2">
+                  <item>
+                   <layout class="QVBoxLayout" name="verticalLayout">
+                    <item>
+                     <widget class="QListWidget" name="action_source_list">
+                      <property name="dragEnabled">
+                       <bool>true</bool>
+                      </property>
+                      <property name="dragDropMode">
+                       <enum>QAbstractItemView::DragOnly</enum>
+                      </property>
+                      <property name="alternatingRowColors">
+                       <bool>true</bool>
+                      </property>
+                     </widget>
+                    </item>
+                   </layout>
+                  </item>
+                 </layout>
+                </widget>
+               </item>
+              </layout>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item row="1" column="0">
+           <widget class="QGroupBox" name="Emulate_groupBox">
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+              <horstretch>2</horstretch>
+              <verstretch>0</verstretch>
+             </sizepolicy>
+            </property>
+            <property name="title">
+             <string>EMULATE</string>
+            </property>
+            <layout class="QHBoxLayout" name="horizontalLayout_4">
+             <item>
+              <layout class="QFormLayout" name="emulate_form"/>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item row="1" column="1">
+           <widget class="QGroupBox" name="monitor_groupBox">
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+              <horstretch>2</horstretch>
+              <verstretch>0</verstretch>
+             </sizepolicy>
+            </property>
+            <property name="title">
+             <string>MONITORING</string>
+            </property>
+            <layout class="QHBoxLayout" name="horizontalLayout_5">
+             <item>
+              <layout class="QFormLayout" name="monitor_form"/>
+             </item>
+            </layout>
+           </widget>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="Advanced_tab">
+       <attribute name="title">
+        <string>Advanced</string>
+       </attribute>
+       <layout class="QGridLayout" name="gridLayout_6">
+        <item row="0" column="1">
+         <widget class="QGroupBox" name="groupBox">
+          <property name="title">
+           <string/>
+          </property>
+          <layout class="QVBoxLayout" name="verticalLayout_5">
+           <item>
+            <widget class="QPushButton" name="add_button">
+             <property name="text">
+              <string>&gt;&gt;</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="remove_button">
+             <property name="text">
+              <string>&lt;&lt;</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item row="0" column="0">
+         <widget class="ViewTree" name="default_tree">
+          <property name="dragEnabled">
+           <bool>false</bool>
+          </property>
+          <property name="dragDropMode">
+           <enum>QAbstractItemView::NoDragDrop</enum>
+          </property>
+          <property name="defaultDropAction">
+           <enum>Qt::IgnoreAction</enum>
+          </property>
+          <column>
+           <property name="text">
+            <string notr="true">Default Configuration</string>
+           </property>
+          </column>
+         </widget>
+        </item>
+        <item row="0" column="2">
+         <widget class="ViewTree" name="config_tree">
+          <property name="dragDropMode">
+           <enum>QAbstractItemView::NoDragDrop</enum>
+          </property>
+          <property name="defaultDropAction">
+           <enum>Qt::IgnoreAction</enum>
+          </property>
+          <column>
+           <property name="text">
+            <string notr="true">User Configuration</string>
+           </property>
+          </column>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>1103</width>
+     <height>21</height>
+    </rect>
+   </property>
+   <widget class="QMenu" name="menuUser_Config">
+    <property name="title">
+     <string>File</string>
+    </property>
+    <addaction name="actionChoose_experimental_directory"/>
+    <addaction name="actionImport_User_Config"/>
+   </widget>
+   <addaction name="menuUser_Config"/>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+  <action name="actionChoose_experimental_directory">
+   <property name="text">
+    <string>Choose Experimental Directory</string>
+   </property>
+  </action>
+  <action name="actionImport_User_Config">
+   <property name="text">
+    <string>Import User Config</string>
+   </property>
+  </action>
+  <action name="actionExport_User_Config">
+   <property name="text">
+    <string>Export User Config</string>
+   </property>
+  </action>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>ActionList</class>
+   <extends>QListWidget</extends>
+   <header>ada_tools.ada_gui.promotions.user_config_promotions.h</header>
+  </customwidget>
+  <customwidget>
+   <class>ViewTree</class>
+   <extends>QTreeWidget</extends>
+   <header>ada_tools.ada_gui.promotions.user_config_promotions.h</header>
+  </customwidget>
+ </customwidgets>
+ <resources/>
+ <connections/>
+</ui>

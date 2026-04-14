@@ -1,0 +1,2 @@
+from ada_tools.hotplate.video_plate_robo import VideoPlateRobo
+from ada_tools.hotplate.video_plate_manual import VideoPlateManual

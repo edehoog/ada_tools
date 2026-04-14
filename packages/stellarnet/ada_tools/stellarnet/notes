@@ -1,0 +1,13 @@
+# Start or stop server
+sudo systemctl start stellarnet
+sudo systemctl stop stellarnet
+
+# Add or remove server startup from system startup
+sudo systemctl enable stellarnet
+sudo systemctl disable stellarnet
+
+# Actively poll logs from server
+journalctl -fu stellarnet
+
+# static ip file
+nano /etc/dhcpcd.conf

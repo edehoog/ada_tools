@@ -1,0 +1,21 @@
+spooky_spooks.dev_0.get_config()
+{'int_time': 100, 'x_timing': 3, 'x_smooth': 0, 'scans_to_avg': 1, 'temp_comp': 0, 'coeffs': [1.09099, -0.0002107, 186.23, 0.0], 'det_type': 1, 'model': 'BLACK C-SR-14', 'device_id': '18082022'}
+
+FPs notes here
+Have passing in rotary shutter optional
+Ensure meta entries are consistently updated --R
+Naming: uvvis, nir; move away from dev_n
+'zOINK' smoothing functionality
+lambdas: list of x_values, compute_lambda to be affected in stellarnet_driver3:
+   -- test forcing int math onto array[int]
+When determining the index for the crossover points in both spectrometers, don't user a forloop like Fraser did.  use np.argmax to find the index closesd to the crossover nm value (900)
+csv not dill for standards
+_get_spectra_... stitches around crossover
+warmup: userfriendliness++
+saturation calibration: check for region to the right of rather to the left of the deuterium peak
+live_plot required, but leave until the end
+
+C:\Users\User\Downloads\libusb-win32-bin-1.2.6.0\bin\amd64\install-filter-win.exe or whichever architecture is on your computer, and install filters for unfiltered spectrometers
+
+The crashes of not able to claim interface do not happen just once. But they do always go away after reexecution. Looks like something needs to be released.
+The Stellarnet driver's find_devices() function seems to reinitialize all physically connected devices.
